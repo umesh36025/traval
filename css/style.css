@@ -846,3 +846,273 @@ body.admin-mode .car-card:hover{ box-shadow:0 0 0 2px var(--red), var(--shadow-x
   .hero-location-badge{ bottom:70px; right:12px; font-size:.72rem; }
   .hero-counter{ display:none; }
 }
+
+
+/* ================================================================
+   COMPREHENSIVE MOBILE FIX — v5  (All breakpoints)
+   ================================================================ */
+
+/* ── 480px and below (phones) ── */
+@media (max-width: 480px) {
+
+  /* Base */
+  html { font-size: 15px; }
+  .container { padding: 0 14px; }
+  .section-pad { padding: 40px 0; }
+
+  /* Topbar */
+  .topbar { padding: 5px 0; }
+  .topbar-inner { flex-direction: column; gap: 4px; text-align: center; }
+  .topbar-links { gap: 10px; font-size: .72rem; flex-wrap: wrap; justify-content: center; }
+  .topbar-right { gap: 8px; justify-content: center; }
+  .tb-call { font-size: .74rem; padding: 3px 10px; }
+  .lang-btn { font-size: .72rem; padding: 3px 8px; min-width: unset; }
+
+  /* Header */
+  .header-inner { padding: 10px 0; gap: 10px; }
+  .logo-icon { width: 38px; height: 38px; }
+  .logo-text strong { font-size: .95rem; letter-spacing: .5px; }
+  .logo-text small { font-size: .6rem; }
+  .header-cta { display: none; }
+  .hamburger { margin-left: auto; }
+
+  /* Hero */
+  .hero { min-height: 88vh; }
+  .hero-slide-content { padding: 0 14px; }
+  .hero-text h1 { font-size: clamp(1.5rem, 6vw, 2rem); margin-bottom: 12px; }
+  .hero-text p { font-size: .88rem; margin-bottom: 20px; line-height: 1.6; }
+  .hero-badge { font-size: .7rem; padding: 5px 12px; margin-bottom: 14px; }
+  .hero-actions { flex-direction: column; gap: 10px; }
+  .hero-actions .btn { width: 100%; justify-content: center; font-size: .9rem; padding: 13px 20px; }
+  .hero-arr { width: 36px; height: 36px; font-size: 1.1rem; }
+  .hero-arr.prev { left: 8px; }
+  .hero-arr.next { right: 8px; }
+  .hero-controls { bottom: 16px; gap: 8px; }
+  .hero-counter { display: none; }
+  .hero-scroll-cue { display: none; }
+
+  /* Search bar */
+  .search-bar-section { margin-top: -20px; }
+  .search-card {
+    grid-template-columns: 1fr !important;
+    padding: 16px 14px; gap: 12px;
+    border-radius: 12px; margin: 0 14px;
+  }
+  .search-field select,
+  .search-field input { font-size: .9rem; padding: 10px 12px; }
+  .search-card .btn { width: 100%; justify-content: center; }
+
+  /* Stats */
+  .stats-strip { padding: 28px 0; }
+  .stats-grid { grid-template-columns: 1fr 1fr !important; gap: 0; }
+  .stat-box { padding: 18px 10px; border-right: none; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .stat-box:nth-child(odd) { border-right: 1px solid rgba(255,255,255,.08); }
+  .stat-num { font-size: 1.7rem; }
+  .stat-lbl { font-size: .7rem; }
+  .stat-icon { font-size: 1.3rem; margin-bottom: 6px; }
+
+  /* Section titles */
+  .sec-head { margin-bottom: 28px; }
+  .sec-title { font-size: 1.5rem; }
+  .sec-label { font-size: .66rem; padding: 4px 12px; }
+  .sec-sub { font-size: .85rem; }
+
+  /* Services */
+  .services-grid { grid-template-columns: 1fr !important; gap: 12px; }
+  .service-card { padding: 20px 18px; }
+  .svc-icon { width: 48px; height: 48px; font-size: 1.5rem; margin-bottom: 12px; }
+  .service-card h3 { font-size: .95rem; }
+  .service-card p { font-size: .82rem; }
+
+  /* Packages */
+  .pkg-tabs { gap: 6px; }
+  .pkg-tab { padding: 7px 14px; font-size: .78rem; }
+  .packages-grid { grid-template-columns: 1fr !important; gap: 16px; }
+  .pkg-thumb { height: 180px; }
+  .pkg-body { padding: 14px; }
+  .pkg-body h3 { font-size: .92rem; }
+  .pkg-body > p { font-size: .81rem; }
+  .pkg-price { font-size: 1rem; }
+  .pkg-search-box { padding: 9px 14px; }
+  .pkg-search-box input { font-size: .88rem; }
+
+  /* Cars */
+  .car-grid { grid-template-columns: 1fr !important; gap: 18px; }
+  .car-thumb { height: 180px; }
+  .car-info { padding: 16px; }
+  .car-info h3 { font-size: 1rem; }
+  .car-btns { flex-direction: column; gap: 8px; }
+  .car-btns .btn { width: 100%; justify-content: center; }
+  .pricing-table { font-size: .8rem; }
+  .pricing-table th, .pricing-table td { padding: 7px 10px; }
+
+  /* Enquiry Form */
+  .enquiry-wrap { grid-template-columns: 1fr !important; gap: 24px; }
+  .enq-card { padding: 20px 16px; }
+  .enq-card h3 { font-size: 1rem; margin-bottom: 16px; }
+  .form-grid { grid-template-columns: 1fr !important; gap: 12px; }
+  .form-group.full { grid-column: 1 !important; }
+  .form-ctrl { font-size: .9rem; padding: 10px 12px; }
+  .form-lbl { font-size: .74rem; }
+  .enq-left h2 { font-size: 1.4rem; }
+  .trust-item { font-size: .83rem; }
+
+  /* Why Us */
+  .why-grid { grid-template-columns: 1fr 1fr !important; gap: 12px; }
+  .why-card { padding: 18px 14px; }
+  .why-icon-wrap { width: 48px; height: 48px; font-size: 1.4rem; margin-bottom: 12px; }
+  .why-card h4 { font-size: .85rem; }
+  .why-card p { font-size: .78rem; }
+
+  /* Testimonials */
+  .testi-inner { padding: 20px 16px; }
+  .testi-inner blockquote { font-size: .86rem; }
+
+  /* Availability Calendar */
+  .avail-wrap { grid-template-columns: 1fr !important; gap: 16px; padding: 16px; }
+  .cal-day { font-size: .72rem; border-radius: 5px; }
+  .cal-day-name { font-size: .62rem; padding: 4px 0; }
+  .avail-legend { gap: 8px; }
+  .leg-item { font-size: .7rem; }
+
+  /* Track wrap */
+  .track-wrap { grid-template-columns: 1fr !important; gap: 16px; padding: 16px; }
+  .status-step { font-size: .8rem; padding: 8px 10px; }
+
+  /* Calc */
+  .calc-wrap { grid-template-columns: 1fr !important; gap: 20px; padding: 20px 16px; }
+  .calc-amount { font-size: 2rem; }
+
+  /* HOW IT WORKS */
+  .hiw-grid { grid-template-columns: 1fr 1fr !important; gap: 14px; }
+  .hiw-step { padding: 28px 12px 20px; }
+  .hiw-ico { font-size: 1.6rem; margin-bottom: 8px; }
+  .hiw-step h4 { font-size: .82rem; }
+  .hiw-step p { font-size: .75rem; }
+
+  /* Policy */
+  .policy-grid { grid-template-columns: 1fr 1fr !important; gap: 10px; }
+  .policy-card { padding: 14px 12px; }
+  .policy-card span { font-size: 1.2rem; }
+  .policy-card h4 { font-size: .82rem; }
+  .policy-card p { font-size: .75rem; }
+
+  /* Blog */
+  .blog-grid { grid-template-columns: 1fr !important; gap: 16px; }
+  .blog-thumb { height: 160px; font-size: 2.5rem; }
+  .blog-body { padding: 16px; }
+  .blog-card h3 { font-size: .9rem; }
+
+  /* Kumbh Banner */
+  .kumbh-inner { flex-direction: column; text-align: center; gap: 16px; }
+  .kumbh-inner h2 { font-size: 1.1rem; }
+  .countdown-wrap { justify-content: center; gap: 8px; }
+  .cd-box { min-width: 52px; padding: 8px 10px; }
+  .cd-num { font-size: 1.3rem; }
+  .cd-lbl { font-size: .58rem; }
+
+  /* Footer */
+  .footer-top { grid-template-columns: 1fr !important; gap: 24px; padding: 36px 0 28px; }
+  .footer-logo { gap: 10px; }
+  .footer-logo strong { font-size: .95rem; }
+  .footer-col h4 { font-size: .82rem; margin-bottom: 12px; }
+  .footer-col ul a { font-size: .8rem; }
+  .footer-contact-row { font-size: .8rem; }
+  .footer-bottom { flex-direction: column; text-align: center; font-size: .75rem; padding: 14px 0; }
+  .footer-socials { gap: 8px; margin-top: 14px; }
+  .social-btn { width: 32px; height: 32px; }
+
+  /* Sticky CTA */
+  .sticky-cta { padding: 8px 12px; gap: 8px; }
+  .sticky-cta .btn { font-size: .85rem; padding: 11px; }
+
+  /* WhatsApp float */
+  .whatsapp-float span { display: none; }
+  .whatsapp-float { padding: 13px; border-radius: 50%; bottom: 76px; right: 14px; }
+
+  /* Back to top */
+  .back-to-top { width: 38px; height: 38px; bottom: 82px; right: 58px; font-size: 1rem; }
+
+  /* Admin FAB */
+  .admin-fab { bottom: 76px; left: 14px; width: 40px; height: 40px; font-size: 1rem; }
+
+  /* Admin slide panel */
+  .admin-slide-panel { padding: 16px 14px 24px; }
+  .admin-quick-grid { grid-template-columns: 1fr 1fr !important; gap: 8px; }
+  .aq-card { padding: 12px 10px; font-size: .78rem; }
+  .aq-card span { font-size: 1.3rem; }
+
+  /* Page hero */
+  .page-hero { padding: 52px 0 40px; }
+  .page-hero h1 { font-size: clamp(1.4rem, 5vw, 2rem); }
+  .page-hero p { font-size: .88rem; }
+
+  /* Buttons global */
+  .btn-lg { padding: 13px 22px; font-size: .92rem; }
+  .btn { font-size: .88rem; }
+
+  /* body padding for sticky CTA */
+  body { padding-bottom: 68px; }
+}
+
+/* ── 768px tablets ── */
+@media (max-width: 768px) {
+
+  /* Topbar */
+  .topbar-inner { flex-direction: column; gap: 5px; text-align: center; }
+  .topbar-links { justify-content: center; gap: 14px; }
+
+  /* Navigation */
+  .main-nav {
+    display: none;
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: rgba(255,255,255,.98); backdrop-filter: blur(24px);
+    box-shadow: 0 8px 30px rgba(0,0,0,.14);
+    padding: 16px 20px 24px;
+    border-bottom: 1px solid var(--border2);
+    z-index: 199;
+  }
+  .main-nav.open { display: block; }
+  .main-nav ul { flex-direction: column; gap: 3px; }
+  .main-nav a { display: block; padding: 11px 14px; font-size: .97rem; border-radius: 8px; }
+  .hamburger { display: flex; }
+  .header-cta { display: none; }
+
+  /* Hero */
+  .hero { min-height: 85vh; }
+  .hero-text h1 { font-size: clamp(1.7rem, 5vw, 2.6rem); }
+
+  /* Enquiry wrap */
+  .enquiry-wrap { grid-template-columns: 1fr !important; gap: 28px; }
+
+  /* Availability / Track */
+  .avail-wrap, .track-wrap { grid-template-columns: 1fr !important; gap: 20px; }
+
+  /* Car / fleet grid */
+  .car-grid { grid-template-columns: 1fr !important; }
+  .fleet-grid { grid-template-columns: 1fr !important; }
+
+  /* Footer */
+  .footer-top { grid-template-columns: 1fr 1fr !important; gap: 28px; }
+
+  /* Calc */
+  .calc-wrap { grid-template-columns: 1fr !important; gap: 24px; }
+
+  /* HIW line */
+  .hiw-grid::before { display: none; }
+
+  /* Sticky CTA */
+  .sticky-cta { display: flex; }
+  body { padding-bottom: 66px; }
+}
+
+/* ── 360px very small phones ── */
+@media (max-width: 360px) {
+  .logo-text strong { font-size: .88rem; }
+  .hero-text h1 { font-size: 1.4rem; }
+  .why-grid { grid-template-columns: 1fr !important; }
+  .hiw-grid { grid-template-columns: 1fr !important; }
+  .policy-grid { grid-template-columns: 1fr !important; }
+  .stats-grid { grid-template-columns: 1fr !important; }
+  .stat-box { border-right: none !important; }
+}
