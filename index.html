@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Swarajya Tour & Travels – Nashik | Kumbh Mela, Car Rental, Tour Packages</title>
+<meta name="description" content="Swarajya Tour & Travels – Nashik's trusted taxi and tour service. Kumbh Mela packages, Trimbakeshwar darshan, Shirdi cab, car rental. Call +91-9270599596."/>
+<link rel="canonical" href="https://swarajyatravels.in/"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TravelAgency","name":"Swarajya Tour & Travels","telephone":"+91-9270599596","address":{"@type":"PostalAddress","addressLocality":"Nashik","addressRegion":"Maharashtra","addressCountry":"IN"},"openingHours":"Mo-Su 00:00-23:59"}</script>
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox hidden" onclick="if(event.target===this)closeLightbox()">
+  <button class="lb-close" onclick="closeLightbox()">✕</button>
+  <button class="lb-prev" onclick="lightboxPrev()">‹</button>
+  <button class="lb-next" onclick="lightboxNext()">›</button>
+  <div class="lb-wrap"><img id="lbImg" src="" alt=""/></div>
+  <div id="lbDots" class="lb-dots"></div>
+  <div id="lbCount" class="lb-count"></div>
+</div>
+<!-- ADMIN FAB + PANEL -->
+<button class="admin-fab" id="adminFab" title="Admin Login">⚙️</button>
+<div class="admin-panel-overlay" id="adminOverlay" onclick="toggleAdminPanel()"></div>
+<div class="admin-slide-panel" id="adminSlidePanel">
+  <span class="panel-drag-handle"></span>
+  <div class="panel-header">
+    <h3 id="panelTitle">🔐 Admin Login</h3>
+    <button class="panel-close" onclick="toggleAdminPanel()">✕</button>
+  </div>
+
+  <!-- Login form (shown when not logged in) -->
+  <div id="panelLoginSection" class="panel-login">
+    <p>Enter your admin password to manage packages, cars and enquiries directly from this page.</p>
+    <div class="panel-pass-row">
+      <input type="password" id="siteAdminPass" placeholder="Admin password…" onkeydown="if(event.key==='Enter')siteAdminLogin()"/>
+      <button class="btn btn-red" onclick="siteAdminLogin()">Login →</button>
+    </div>
+    <p class="panel-err" id="siteLoginErr">❌ Wrong password. Try again.</p>
+    <p style="font-size:.78rem;color:var(--text3);margin-top:16px;">For full admin panel: <a href="admin.html" style="color:var(--red);font-weight:600;">Open Admin Panel ↗</a></p>
+  </div>
+
+  <!-- Admin logged-in section -->
+  <div id="panelAdminSection" style="display:none;">
+    <div class="admin-bar">
+      <div class="admin-bar-info">
+        <strong>✅ Admin Mode Active</strong>
+        <small>Cards now show Edit / Delete buttons · Changes save instantly</small>
+      </div>
+      <div class="admin-bar-actions">
+        <a href="admin.html" class="btn btn-red btn-sm" target="_blank">Full Admin Panel ↗</a>
+        <button class="btn btn-sm" style="background:rgba(255,255,255,.15);color:#fff;" onclick="siteAdminLogout()">Logout</button>
+      </div>
+    </div>
+    <p style="font-size:.85rem;font-weight:700;margin-bottom:12px;color:var(--text);">⚡ Quick Actions</p>
+    <div class="admin-quick-grid">
+      <button class="aq-card" onclick="window.location='admin.html'"><span>🏠</span>Dashboard</button>
+      <button class="aq-card" onclick="window.location='admin.html#cars'"><span>🚗</span>Manage Cars</button>
+      <button class="aq-card" onclick="window.location='admin.html#packages'"><span>📦</span>Manage Packages</button>
+      <button class="aq-card" onclick="window.location='admin.html#enquiries'"><span>📩</span>Enquiries</button>
+      <button class="aq-card" onclick="siteAdminLogout()"><span>🚪</span>Logout</button>
+      <a href="admin.html" class="aq-card"><span>⚙️</span>Settings</a>
+    </div>
+    <p style="font-size:.78rem;color:var(--text3);margin-top:16px;text-align:center;">Tip: Scroll down to see Edit/Delete buttons on every package and car card</p>
+  </div>
+</div>
+
+<button id="backToTop" class="back-to-top" title="Back to top">↑</button>
+<a href="https://wa.me/919270599596?text=Hello%2C+I+want+to+enquire+about+your+travel+services" class="whatsapp-float" target="_blank" rel="noopener">
+  <img src="assets/whatsapp-icon.svg" alt="" width="22" height="22"/><span>WhatsApp Us</span>
+</a>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="container topbar-inner">
+    <div class="topbar-links">
+      <span><span class="tbl-dot"></span>Available 24×7</span>
+      <span>📍 Nashik, Maharashtra</span>
+      <a href="mailto:swarajyatravels@gmail.com">✉️ swarajyatravels@gmail.com</a>
+    </div>
+    <div class="topbar-right">
+      <a href="tel:+919270599596" class="tb-call">📞 +91-9270599596</a>
+      <button class="lang-btn" id="langToggle">EN / मराठी / हिं</button>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a href="index.html" class="logo" aria-label="Swarajya Tour & Travels Home">
+      <div class="logo-icon">
+        <img src="assets/logo.svg" alt="Swarajya Travels Logo" width="52" height="52"/>
+      </div>
+      <div class="logo-text"><strong style="text-transform:uppercase;letter-spacing:1px;">SWARAJYA</strong><small>Tour &amp; Travels · Nashik</small></div>
+    </a>
+    <nav class="main-nav" id="mainNav">
+      <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="car-rental.html">Car Rental</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#enquiry">Book Now</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="tel:+919270599596" class="btn btn-red header-cta btn-sm">📞 Call Now</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO SLIDER -->
+<section class="hero" id="home">
+  <div class="hero-slides" id="heroSlides">
+
+    <!-- SLIDE 1 — Trimbakeshwar / Nashik Ghats pilgrimage -->
+    <div class="hero-slide active">
+      <div class="hero-slide-bg" style="background-image:url('https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=1920&q=85')"></div>
+      <div class="hero-slide-overlay"></div>
+      <div class="hero-slide-content container">
+        <div class="hero-text lang-en">
+          <div class="hero-badge"><span class="hero-badge-dot"></span>🔱 Nashik — City of Faith &amp; Culture</div>
+          <h1>Nashik's Most<br><span>Trusted</span> Travel Partner</h1>
+          <p>Pilgrim packages · Shirdi darshan · Wine country tours · One-way drops · Car rental — everything from Nashik.</p>
+          <div class="hero-actions">
+            <a href="packages.html" class="btn btn-red btn-lg">Explore Packages →</a>
+            <a href="https://wa.me/919270599596?text=Hi+I+want+to+book+a+tour" class="btn btn-ghost btn-lg" target="_blank">💬 WhatsApp Enquiry</a>
+          </div>
+        </div>
+        <div class="hero-text lang-hi hidden">
+          <div class="hero-badge"><span class="hero-badge-dot"></span>🔱 नाशिक — आस्था और संस्कृति का शहर</div>
+          <h1>नाशिक का <span>सबसे भरोसेमंद</span><br>ट्रैवल पार्टनर</h1>
+          <p>तीर्थ दर्शन · शिरडी कैब · वन-वे ड्रॉप · कार रेंटल — सब कुछ नाशिक से।</p>
+          <div class="hero-actions">
+            <a href="packages.html" class="btn btn-red btn-lg">पैकेज देखें →</a>
+            <a href="https://wa.me/919270599596" class="btn btn-ghost btn-lg" target="_blank">💬 WhatsApp</a>
+          </div>
+        </div>
+        <!-- Slide info badge -->
+        <div class="hero-location-badge">📍 Nashik, Maharashtra</div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2 — Shirdi Sai Baba Temple -->
+    <div class="hero-slide">
+      <div class="hero-slide-bg" style="background-image:url('https://images.unsplash.com/photo-1545126913-c9d08f5d7b89?w=1920&q=85')"></div>
+      <div class="hero-slide-overlay"></div>
+      <div class="hero-slide-content container">
+        <div class="hero-text">
+          <div class="hero-badge"><span class="hero-badge-dot"></span>🕌 Pilgrimage Capital of Maharashtra</div>
+          <h1>Shirdi · Trimbakeshwar<br><span>Sacred Journeys</span></h1>
+          <p>Comfortable AC cabs · Experienced local drivers · All major pilgrim sites covered from Nashik.</p>
+          <div class="hero-actions">
+            <a href="packages.html#outdoor" class="btn btn-red btn-lg">View Pilgrimage Tours</a>
+            <a href="car-rental.html" class="btn btn-ghost btn-lg">🚗 Book a Car</a>
+          </div>
+        </div>
+        <div class="hero-location-badge">🕌 Shirdi, Maharashtra</div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3 — Sula Vineyards / Nashik Wine Country -->
+    <div class="hero-slide">
+      <div class="hero-slide-bg" style="background-image:url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1920&q=85')"></div>
+      <div class="hero-slide-overlay"></div>
+      <div class="hero-slide-content container">
+        <div class="hero-text">
+          <div class="hero-badge"><span class="hero-badge-dot"></span>🍷 India's Wine Capital</div>
+          <h1>Vineyards · Hills ·<br><span>Weekend Getaways</span></h1>
+          <p>Sula Vineyards · Saputara Hill Station · Waterfalls &amp; Trekking — the best of Nashik's outdoors.</p>
+          <div class="hero-actions">
+            <a href="packages.html#outdoor" class="btn btn-red btn-lg">See Outdoor Tours</a>
+            <a href="#enquiry" class="btn btn-ghost btn-lg">📋 Quick Enquiry</a>
+          </div>
+        </div>
+        <div class="hero-location-badge">🍷 Nashik Wine Country</div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4 — Saputara / Western Ghats green hills -->
+    <div class="hero-slide">
+      <div class="hero-slide-bg" style="background-image:url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1920&q=85')"></div>
+      <div class="hero-slide-overlay"></div>
+      <div class="hero-slide-content container">
+        <div class="hero-text">
+          <div class="hero-badge"><span class="hero-badge-dot"></span>⛰️ Saputara · Western Ghats</div>
+          <h1>Hill Stations &amp;<br><span>Nature Escapes</span></h1>
+          <p>Saputara · Waterfalls · Trekking trails — a refreshing break just 2–3 hours from Nashik.</p>
+          <div class="hero-actions">
+            <a href="packages.html#outdoor" class="btn btn-red btn-lg">Explore Nature Tours</a>
+            <a href="https://wa.me/919270599596?text=Hi+I+want+to+book+Saputara+trip" class="btn btn-ghost btn-lg" target="_blank">💬 Book Now</a>
+          </div>
+        </div>
+        <div class="hero-location-badge">⛰️ Saputara, Gujarat Border</div>
+      </div>
+    </div>
+
+  </div>
+  <button class="hero-arr prev" id="heroPrev" aria-label="Previous">‹</button>
+  <button class="hero-arr next" id="heroNext" aria-label="Next">›</button>
+  <div class="hero-controls" id="heroDots"></div>
+
+  <!-- Slide counter -->
+  <div class="hero-counter"><span id="heroCurrentNum">1</span> / <span id="heroTotalNum">4</span></div>
+
+  <div class="hero-scroll-cue"><div class="scroll-line"></div><span>Scroll</span></div>
+</section>
+
+<!-- QUICK SEARCH -->
+<section class="search-bar-section">
+  <div class="container">
+    <div class="search-card">
+      <div class="search-field">
+        <label>Service Type</label>
+        <select id="qsService">
+          <option value="">All Services</option>
+          <option>Kumbh Mela Package</option>
+          <option>Outdoor Tour</option>
+          <option>Local Sightseeing</option>
+          <option>One-Way Drop</option>
+          <option>Car Rental</option>
+        </select>
+      </div>
+      <div class="search-field">
+        <label>Destination</label>
+        <input type="text" id="qsDest" placeholder="e.g. Shirdi, Saputara…"/>
+      </div>
+      <div class="search-field">
+        <label>Travel Date</label>
+        <input type="date" id="qsDate"/>
+      </div>
+      <button class="btn btn-red btn-lg" onclick="quickSearch()" style="align-self:flex-end;">🔍 Search</button>
+    </div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<section class="stats-strip">
+  <div class="container stats-grid">
+    <div class="stat-box reveal d1">
+      <span class="stat-icon">😊</span>
+      <span class="stat-num" data-count="500" data-suffix="+">500+</span>
+      <span class="stat-lbl">Happy Travellers</span>
+    </div>
+    <div class="stat-box reveal d2">
+      <span class="stat-icon">🚗</span>
+      <span class="stat-num" data-count="2" data-suffix="">2</span>
+      <span class="stat-lbl">AC Cars Available</span>
+    </div>
+    <div class="stat-box reveal d3">
+      <span class="stat-icon">🗺️</span>
+      <span class="stat-num" data-count="12" data-suffix="+">12+</span>
+      <span class="stat-lbl">Tour Packages</span>
+    </div>
+    <div class="stat-box reveal d4">
+      <span class="stat-icon">⭐</span>
+      <span class="stat-num" data-count="10" data-suffix="+ Yrs">10+ Yrs</span>
+      <span class="stat-lbl">Experience</span>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section section-pad" id="services">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-label">What We Offer</div>
+      <h2 class="sec-title">Our <span>Travel Services</span></h2>
+      <p class="sec-sub">Everything you need for a smooth, safe journey in and around Nashik</p>
+    </div>
+    <div class="services-grid">
+      <a href="packages.html#kumbh" class="service-card reveal d1">
+        <div class="svc-icon">🔱</div>
+        <h3>Kumbh Mela Packages</h3>
+        <p>Pilgrim pickup, ghat darshan, Trimbakeshwar — complete Kumbh experience</p>
+        <span class="svc-arrow">Explore <span>→</span></span>
+      </a>
+      <a href="packages.html#outdoor" class="service-card reveal d2">
+        <div class="svc-icon">🏞️</div>
+        <h3>Outdoor Tours</h3>
+        <p>Shirdi, Saputara, wineries, waterfalls, trekking — nature &amp; pilgrimage escapes</p>
+        <span class="svc-arrow">Explore <span>→</span></span>
+      </a>
+      <a href="packages.html#indoor" class="service-card reveal d3">
+        <div class="svc-icon">🏛️</div>
+        <h3>Local Sightseeing</h3>
+        <p>Nashik temples, heritage sites, Pandav Leni caves and more local gems</p>
+        <span class="svc-arrow">Explore <span>→</span></span>
+      </a>
+      <a href="packages.html#oneside" class="service-card reveal d1">
+        <div class="svc-icon">🛣️</div>
+        <h3>One-Way Drops</h3>
+        <p>Mumbai, Pune, Shirdi, Aurangabad — comfortable one-side trips at fair rates</p>
+        <span class="svc-arrow">Explore <span>→</span></span>
+      </a>
+      <a href="car-rental.html" class="service-card reveal d2">
+        <div class="svc-icon">🚗</div>
+        <h3>Car Rental</h3>
+        <p>AC cars with driver. Hourly, daily or per-km packages to fit your budget</p>
+        <span class="svc-arrow">Explore <span>→</span></span>
+      </a>
+      <a href="#enquiry" class="service-card reveal d3">
+        <div class="svc-icon">✉️</div>
+        <h3>Custom Enquiry</h3>
+        <p>Need a custom route or group booking? We arrange anything you need</p>
+        <span class="svc-arrow">Get in Touch <span>→</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- POPULAR PACKAGES -->
+<section class="packages-section section-pad" id="packages">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-label">Popular Tours</div>
+      <h2 class="sec-title">Our Top <span>Tour Packages</span></h2>
+      <p class="sec-sub">Handpicked packages from Nashik — pilgrimages, adventures &amp; day trips</p>
+    </div>
+    <div class="pkg-tabs">
+      <button class="pkg-tab active" data-filter="all">✨ All Packages</button>
+      <button class="pkg-tab" data-filter="kumbh">🔱 Kumbh Mela</button>
+      <button class="pkg-tab" data-filter="outdoor">🏞️ Outdoor</button>
+      <button class="pkg-tab" data-filter="indoor">🏛️ Local Tours</button>
+      <button class="pkg-tab" data-filter="oneside">🛣️ One-Way Drops</button>
+    </div>
+    <div id="packagesGrid" class="packages-grid">
+      <div style="grid-column:1/-1;text-align:center;padding:60px;color:#aaa;">Loading packages…</div>
+    </div>
+    <div style="text-align:center;margin-top:36px;">
+      <a href="packages.html" class="btn btn-outline btn-lg">View All Packages →</a>
+    </div>
+  </div>
+</section>
+
+<!-- KUMBH BANNER with COUNTDOWN -->
+<section class="kumbh-banner-section" style="background:linear-gradient(135deg,#7b0d1e,#d62828);color:#fff;padding:52px 20px;">
+  <div class="container" style="display:flex;align-items:center;gap:28px;flex-wrap:wrap;justify-content:space-between;">
+    <div>
+      <div style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);padding:5px 14px;border-radius:99px;font-size:.8rem;font-weight:700;display:inline-block;margin-bottom:12px;">🔱 Kumbh Mela Special 2027</div>
+      <h2 class="lang-en" style="font-size:1.5rem;font-weight:800;margin-bottom:6px;">Nashik Kumbh Mela 2027 — Book Your Pilgrim Package Early!</h2>
+      <h2 class="lang-hi hidden" style="font-size:1.5rem;font-weight:800;margin-bottom:6px;">नाशिक कुंभ मेला 2027 — अभी अपना पैकेज बुक करें!</h2>
+      <p style="opacity:.85;font-size:.92rem;margin-bottom:16px;">Pickup · Ghat Visits · Trimbakeshwar Darshan · Accommodation Help</p>
+      <div class="countdown-wrap">
+        <span style="font-size:.8rem;opacity:.7;font-weight:600;">Kumbh Mela starts in:</span>
+        <div class="cd-box"><span class="cd-num" id="cdDays">--</span><span class="cd-lbl">Days</span></div>
+        <div class="cd-box"><span class="cd-num" id="cdHours">--</span><span class="cd-lbl">Hrs</span></div>
+        <div class="cd-box"><span class="cd-num" id="cdMins">--</span><span class="cd-lbl">Min</span></div>
+        <div class="cd-box"><span class="cd-num" id="cdSecs">--</span><span class="cd-lbl">Sec</span></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;flex-shrink:0;">
+      <a href="packages.html#kumbh" class="btn btn-white btn-lg">See Kumbh Packages →</a>
+      <a href="https://wa.me/919270599596?text=Hi+I+want+to+book+Kumbh+Mela+2027+package" class="btn btn-ghost btn-lg" target="_blank">💬 Book on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US (id="about") -->
+<section class="why-section section-pad" id="about">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-label">Why Swarajya</div>
+      <h2 class="sec-title">Why Travellers <span>Choose Us</span></h2>
+      <p class="sec-sub">10+ years of serving Nashik's pilgrims and tourists with honesty and care</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal d1"><div class="why-icon-wrap">🛡️</div><h4>Safe &amp; Reliable</h4><p>Well-maintained cars, experienced local driver, timely service every trip</p></div>
+      <div class="why-card reveal d2"><div class="why-icon-wrap">💰</div><h4>Transparent Pricing</h4><p>No hidden charges. Clear, confirmed rates before you book</p></div>
+      <div class="why-card reveal d3"><div class="why-icon-wrap">🗺️</div><h4>Local Expert</h4><p>Born in Nashik — we know every route, temple and shortcut</p></div>
+      <div class="why-card reveal d1"><div class="why-icon-wrap">📱</div><h4>Easy Booking</h4><p>One WhatsApp message or phone call is all it takes</p></div>
+      <div class="why-card reveal d2"><div class="why-icon-wrap">⏰</div><h4>Always On Time</h4><p>We value your time — punctual pickup, every single time</p></div>
+      <div class="why-card reveal d3"><div class="why-icon-wrap">🙏</div><h4>Pilgrim-Friendly</h4><p>Respectful service, familiar with all major pilgrimage sites</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ENQUIRY FORM -->
+<section class="enquiry-section section-pad" id="enquiry">
+  <div class="container enquiry-wrap">
+    <div class="enq-left reveal-left">
+      <div class="sec-label">Book Your Trip</div>
+      <h2 class="sec-title">Quick <span>Booking Enquiry</span></h2>
+      <p>Fill in your details and we'll call you back within 30 minutes!</p>
+      <div class="trust-list">
+        <div class="trust-item"><div class="trust-tick">✓</div><span>No advance payment needed</span></div>
+        <div class="trust-item"><div class="trust-tick">✓</div><span>Local driver with 10+ years experience</span></div>
+        <div class="trust-item"><div class="trust-tick">✓</div><span>AC cars, clean &amp; well-maintained</span></div>
+        <div class="trust-item"><div class="trust-tick">✓</div><span>24×7 available — call anytime</span></div>
+        <div class="trust-item"><div class="trust-tick">✓</div><span>WhatsApp booking confirmation</span></div>
+      </div>
+      <div style="margin-top:28px;padding:20px;background:var(--light);border-radius:var(--r12);border-left:4px solid var(--red);">
+        <p style="font-size:.88rem;color:var(--text2);line-height:1.7;">📞 <strong>Call directly:</strong> <a href="tel:+919270599596" style="color:var(--red);font-weight:700;">+91-9270599596</a><br>💬 <strong>WhatsApp:</strong> <a href="https://wa.me/919270599596" style="color:var(--red);font-weight:700;"> wa.me/919270599596</a></p>
+      </div>
+    </div>
+    <div class="enq-card reveal-right">
+      <div class="enq-urgency">🔥 High demand season — Limited slots available. Book now!</div>
+      <h3>📋 Plan Your Trip</h3>
+      <form id="enquiryForm" novalidate>
+        <div class="form-grid">
+          <div class="form-group"><label class="form-lbl">Your Name *</label><input class="form-ctrl" type="text" id="eName" placeholder="Enter your name" required/></div>
+          <div class="form-group"><label class="form-lbl">Phone / WhatsApp *</label><input class="form-ctrl" type="tel" id="ePhone" placeholder="10-digit mobile" required/></div>
+          <div class="form-group"><label class="form-lbl">Service Required *</label>
+            <select class="form-ctrl" id="eService" required>
+              <option value="">-- Select Service --</option>
+              <option>Kumbh Mela Package</option><option>Outdoor Tour</option>
+              <option>Local Sightseeing</option><option>One-Way Drop</option>
+              <option>Car Rental</option><option>Custom / Other</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="form-lbl">Travel Date *</label><input class="form-ctrl" type="date" id="eDate" required/></div>
+          <div class="form-group"><label class="form-lbl">Passengers</label><input class="form-ctrl" type="number" id="ePeople" min="1" max="20" placeholder="e.g. 4"/></div>
+          <div class="form-group"><label class="form-lbl">Pickup Location *</label><input class="form-ctrl" type="text" id="ePickup" placeholder="e.g. Nashik Station, Home address"/></div>
+          <div class="form-group"><label class="form-lbl">Destination *</label><input class="form-ctrl" type="text" id="eDest" placeholder="e.g. Shirdi, Mumbai, Trimbakeshwar"/></div>
+          <div class="form-group full"><label class="form-lbl">Additional Message</label><textarea class="form-ctrl" id="eMsg" rows="3" placeholder="Any special requirements, return trip needed, etc."></textarea></div>
+        </div>
+        <button type="submit" class="btn btn-red btn-full btn-lg" style="margin-top:16px;font-size:1rem;">Send Enquiry via WhatsApp →</button>
+        <p style="text-align:center;font-size:.8rem;color:var(--text3);margin-top:10px;">Your details are safe with us · No spam</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-section section-pad">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-label">Reviews</div>
+      <h2 class="sec-title" style="color:#fff;">What Our <span>Travellers Say</span></h2>
+      <p class="sec-sub">Real reviews from real passengers who travelled with Swarajya</p>
+    </div>
+    <div class="testi-outer reveal">
+      <div class="testi-track" id="testiTrack">
+        <div class="testi-slide"><div class="testi-inner"><div class="stars">★★★★★</div><blockquote>"Excellent service for our Shirdi and Trimbakeshwar trip. Driver was very polite and punctual. Will definitely book again for Kumbh Mela 2027!"</blockquote><div class="testi-author"><div class="testi-av">R</div><div class="testi-av-info"><strong>Ramesh Sharma</strong><span>Delhi · Shirdi Day Tour</span></div></div></div></div>
+        <div class="testi-slide"><div class="testi-inner"><div class="stars">★★★★★</div><blockquote>"Took the one-way drop to Mumbai. Very comfortable car, AC was perfect. Reasonable price and the driver was very professional. Highly recommended!"</blockquote><div class="testi-author"><div class="testi-av">P</div><div class="testi-av-info"><strong>Priya Kulkarni</strong><span>Nashik · Mumbai Drop</span></div></div></div></div>
+        <div class="testi-slide"><div class="testi-inner"><div class="stars">★★★★★</div><blockquote>"Booked local sightseeing for our family of 6. Driver showed us all important spots. Very knowledgeable about Nashik history and temples!"</blockquote><div class="testi-author"><div class="testi-av">S</div><div class="testi-av-info"><strong>Suresh Patil</strong><span>Pune · Nashik Heritage Tour</span></div></div></div></div>
+        <div class="testi-slide"><div class="testi-inner"><div class="stars">★★★★★</div><blockquote>"Wine country tour was amazing! Visited 3 vineyards in one day. The car was comfortable and driver knew all the best spots. Great experience!"</blockquote><div class="testi-author"><div class="testi-av">A</div><div class="testi-av-info"><strong>Ankita Joshi</strong><span>Mumbai · Wine Country Tour</span></div></div></div></div>
+      </div>
+    </div>
+    <div class="testi-nav">
+      <button class="testi-btn" id="testiPrev">‹</button>
+      <div class="testi-dots" id="testiDots"></div>
+      <button class="testi-btn" id="testiNext">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="blog-section section-pad">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-label">Travel Tips</div>
+      <h2 class="sec-title">Guides &amp; <span>Travel Tips</span></h2>
+      <p class="sec-sub">Plan your Nashik trip better with our expert guides</p>
+    </div>
+    <div class="blog-grid">
+      <article class="blog-card reveal d1"><div class="blog-thumb" style="background:linear-gradient(135deg,#7b0d1e,#d62828);">🔱</div><div class="blog-body"><span class="blog-cat">Kumbh Mela</span><h3><a href="#">Complete Guide to Nashik Kumbh Mela 2027</a></h3><p>Everything pilgrims need — dates, ghats, accommodation, how to reach Nashik...</p></div></article>
+      <article class="blog-card reveal d2"><div class="blog-thumb" style="background:linear-gradient(135deg,#4a1942,#7b2d6e);">🛕</div><div class="blog-body"><span class="blog-cat">Pilgrimage</span><h3><a href="#">Trimbakeshwar Darshan — Full Travel Guide</a></h3><p>Timings, puja bookings, how to reach by taxi from Nashik...</p></div></article>
+      <article class="blog-card reveal d3"><div class="blog-thumb" style="background:linear-gradient(135deg,#1e8449,#27ae60);">⛰️</div><div class="blog-body"><span class="blog-cat">Weekend Trip</span><h3><a href="#">Saputara Hill Station — Day Trip from Nashik</a></h3><p>Best time to visit, what to see, how to plan a one-day trip...</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- IMPORTANT CTA SECTION -->
+<section class="cta-important">
+  <div class="container cta-content">
+    <div class="sec-label" style="color:var(--yellow);background:rgba(252,191,73,.1);border-color:rgba(252,191,73,.25);margin-bottom:16px;">📞 Ready to Travel?</div>
+    <h2>Don't wait — <span style="background:linear-gradient(135deg,var(--yellow),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Book Your Trip Today!</span></h2>
+    <p>Call us or send a WhatsApp message with your travel details. We confirm in minutes — no advance payment needed.</p>
+    <div class="cta-actions">
+      <a href="tel:+919270599596" class="btn btn-orange btn-lg" style="font-size:1.1rem;padding:18px 40px;">📞 Call +91-9270599596</a>
+      <a href="https://wa.me/919270599596?text=Hi+I+want+to+book+a+trip" class="btn btn-wa btn-lg" style="font-size:1.1rem;padding:18px 40px;" target="_blank">💬 WhatsApp Now</a>
+    </div>
+    <p style="margin-top:20px;font-size:.82rem;opacity:.45;">Available 24×7 · No advance · Free cancellation up to 2 hrs before</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer" id="contact">
+  <div class="container footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="logo-icon"><img src="assets/logo.svg" alt="Logo" width="44" height="44"/></div>
+        <strong style="text-transform:uppercase;letter-spacing:1px;">SWARAJYA Tour &amp; Travels</strong>
+      </div>
+      <p>Nashik's trusted travel partner for pilgrims, tourists and local travellers since over a decade.</p>
+      <div class="footer-socials">
+        <a class="social-btn" href="https://www.instagram.com/swarajya_tours_and_travel_?igsh=MWducHF0MjlibmY5Mg==" target="_blank" rel="noopener" title="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+        <a class="social-btn" href="https://wa.me/919270599596" target="_blank" title="WhatsApp">💬</a>
+        <a class="social-btn" href="tel:+919270599596" title="Call">📞</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="packages.html">Tour Packages</a></li>
+        <li><a href="car-rental.html">Car Rental</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#enquiry">Book Now</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="packages.html#kumbh">Kumbh Mela Packages</a></li>
+        <li><a href="packages.html#outdoor">Outdoor Tours</a></li>
+        <li><a href="packages.html#indoor">Local Sightseeing</a></li>
+        <li><a href="packages.html#oneside">One-Way Drops</a></li>
+        <li><a href="car-rental.html">Car Rental</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <div class="footer-contact-row">📞 <a href="tel:+919270599596">+91-9270599596</a></div>
+      <div class="footer-contact-row">💬 <a href="https://wa.me/919270599596" target="_blank">WhatsApp Us</a></div>
+      <div class="footer-contact-row">📍 <span>Nashik, Maharashtra 422001</span></div>
+      <div class="footer-contact-row">🕐 <span>Available 24×7</span></div>
+      <a href="tel:+919270599596" class="btn btn-red btn-sm" style="margin-top:14px;">📞 Call Now</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2025 Swarajya Tour &amp; Travels, Nashik. All rights reserved.</span>
+    <a href="admin.html">Admin ↗</a>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <a href="tel:+919270599596" class="btn btn-orange btn-full">📞 Call Now</a>
+  <a href="https://wa.me/919270599596" class="btn btn-wa btn-full" target="_blank">💬 WhatsApp</a>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
